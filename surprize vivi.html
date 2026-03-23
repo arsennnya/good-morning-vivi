@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Good Morning Pacarku 🌸</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+  }
+
+  h1 {
+    font-size: 3em;
+    color: #d63384;
+    margin-bottom: 40px;
+    animation: slideIn 2s ease-out;
+  }
+
+  @keyframes slideIn {
+    0% { transform: translateY(-100px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  #words {
+    font-size: 2em;
+    color: #ff3399;
+    text-align: center;
+    min-height: 2em;
+  }
+
+  /* Tambah dekorasi bunga CSS sederhana (circle warna-warni) */
+  .bunga {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: pink;
+    animation: float 5s infinite linear;
+    opacity: 0.8;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-50px) rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<h1>Good morning pacarku 🌸</h1>
+<div id="words"></div>
+
+<!-- Bunga CSS -->
+<div class="bunga" style="left:10%; background:#ffb6c1;"></div>
+<div class="bunga" style="left:30%; background:#ff69b4;"></div>
+<div class="bunga" style="left:50%; background:#ffc0cb;"></div>
+<div class="bunga" style="left:70%; background:#ff1493;"></div>
+<div class="bunga" style="left:90%; background:#ff69b4;"></div>
+
+<script>
+  const kata = ["cantik", "lucu", "pinter", "manis", "imut", "gemesin"];
+  const display = document.getElementById("words");
+  let index = 0;
+
+  function tampilKata() {
+    if(index < kata.length){
+      display.textContent = kata[index];
+      index++;
+      setTimeout(tampilKata, 1000); // tiap 1 detik ganti kata
+    } else {
+      display.textContent = "✨ i love u sayang ✨";
+    }
+  }
+
+  window.onload = tampilKata;
+</script>
+
+</body>
+</html>
